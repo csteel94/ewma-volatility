@@ -1,5 +1,6 @@
 import json
 import math
+import os
 import random
 import time
 
@@ -111,7 +112,9 @@ def run() -> None:
     }
 
     producer = MarketDataProducer(
-        bootstrap_servers="localhost:9092",
+        bootstrap_servers=os.getenv(
+     "KAFKA_BOOTSTRAP_SERVERS",
+     "localhost:9092",),
         topic="ewma_market_ticks",
     )
 

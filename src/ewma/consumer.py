@@ -1,4 +1,5 @@
 import json
+import os
 import time
 
 import numpy as np
@@ -118,7 +119,9 @@ def run() -> None:
     """Start the market data consumer."""
 
     consumer = MarketDataConsumer(
-        bootstrap_servers="localhost:9092",
+        bootstrap_servers=os.getenv(
+        "KAFKA_BOOTSTRAP_SERVERS",
+        "localhost:9092",),
         topic="ewma_market_ticks",
         group_id="ewma_vol_group",
     )
